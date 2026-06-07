@@ -8,10 +8,16 @@
 import SwiftUI
 
 @main
-struct IosAssignment3App: App {
+struct LocalScavangerHuntApp: App {
+
+    @StateObject private var huntStore = HuntStore()
+
     var body: some Scene {
+
         WindowGroup {
-            ContentView()
+
+            HomeView()
+                .environmentObject(huntStore)
         }
     }
 }
