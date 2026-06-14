@@ -7,66 +7,53 @@
 
 import SwiftUI
 
-// Displays a list of all scavenger hunt items.
-// Users can tap an item to view its details.
 struct ClueListView: View {
 
-    // Provides access to the shared scavenger hunt data.
     @EnvironmentObject var huntStore: HuntStore
+
+    private let columns = [
+        GridItem(.flexible()),
+        GridItem(.flexible())
+    ]
 
     var body: some View {
 
         NavigationStack {
 
-            // Displays all hunt items in a scrollable list.
-            List {
+            ScrollView {
 
-                // Creates a row for every item in the hunt.
-                ForEach(huntStore.items) { item in
+                LazyVGrid(
+                    columns: columns,
+                    spacing: 20
+                ) {
 
-                    // Navigates to the detail screen when tapped.
-                    NavigationLink {
+                    ForEach(huntStore.items) { item in
 
-                        ClueDetailView(item: item)
+                        NavigationLink {
 
-                    } label: {
+                            ClueDetailView(item: item)
 
-                        HStack {
+                        } label: {
 
-                            // Displays the business name and clue.
-                            VStack(alignment: .leading) {
-
-                                // Business name shown in a larger font.
-                                Text(item.businessName)
-                                    .font(.headline)
-
-                                // Preview of the clue shown underneath.
-                                Text(item.clue)
-                                    .foregroundStyle(.secondary)
-                            }
-
-                            Spacer()
-
-                            // If the item has been found,
-                            // display a green checkmark.
-                            if item.completed {
-
-                                Image(systemName: "checkmark.circle.fill")
-                                    .foregroundStyle(.green)
-                            }
+                            CardThumbnailView(item: item)
                         }
+                        .buttonStyle(.plain)
                     }
                 }
+                .padding()
             }
-
-            // Title shown at the top of the screen.
-            .navigationTitle("Clues")
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("Scavenger Hunt")
+                        .font(.title)
+                        .fontWeight(.semibold)
+                }
+            }
+            
         }
     }
 }
 
-// Preview used by Xcode Canvas.
-// Provides sample hunt data through HuntStore.
 #Preview {
 
     ClueListView()

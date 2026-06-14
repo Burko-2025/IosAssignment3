@@ -20,14 +20,19 @@ struct RewardView: View {
     var body: some View {
 
         VStack(spacing: 20) {
+            
 
             // Section title.
             Text("Items Found")
+                .font(.title)
 
             // Displays the number of completed items
             // out of the total 10 scavenger hunt items.
             Text("\(huntStore.completedCount)/10")
                 .font(.largeTitle)
+                
+                
+            
 
             // Calls RewardManager to determine which
             // reward message should be displayed.
@@ -47,8 +52,11 @@ struct RewardView: View {
 
             // Centers longer reward messages.
             .multilineTextAlignment(.center)
+            
         }
+        
     }
+    
 }
 
 // Preview used by Xcode Canvas.

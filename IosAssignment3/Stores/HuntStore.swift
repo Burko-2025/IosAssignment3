@@ -6,21 +6,20 @@
 //
 
 import Foundation
+import SwiftUI
 
-// Stores and manages all scavenger hunt data.
-// Because it conforms to ObservableObject,
-// SwiftUI views automatically update whenever
-// a published property changes.
 class HuntStore: ObservableObject {
 
-    // Tracks whether the participant has
-    // submitted their scavenger hunt results.
     @Published var hasSubmitted = false
+    @Published var items: [HuntItem] = []
 
-    // The collection of scavenger hunt items.
-    // Each item contains a business name,
-    // clue, completion status, and optional photo.
-    @Published var items: [HuntItem] = [
+    init() {
+        loadItems()
+    }
+
+    // MARK: - Default Hunt Items
+
+    private let defaultItems: [HuntItem] = [
 
         HuntItem(
             businessName: "Main Street Books",
@@ -73,15 +72,26 @@ class HuntStore: ObservableObject {
         )
     ]
 
-    // Calculates how many hunt items have
-    // been marked as completed.
+    // MARK: - Save File Location
+
+    private var saveURL: URL {
+
+        FileManager.default.urls(
+            for: .documentDirectory,
+            in: .userDomainMask
+        )[0]
+        .appendingPathComponent("huntItems.json")
+    }
+
+    // MARK: - Progress
+
     var completedCount: Int {
 
         items.filter { $0.completed }.count
     }
 
-    // Marks a specific hunt item as completed.
-    // The item is located by its unique ID.
+    // MARK: - Complete Item
+
     func completeItem(_ item: HuntItem) {
 
         guard let index = items.firstIndex(where: {
@@ -91,26 +101,72 @@ class HuntStore: ObservableObject {
         }
 
         items[index].completed = true
+
+        saveItems()
     }
 
-    // Resets the scavenger hunt so the user
-    // can start over after submitting results.
+    // MARK: - Submit Results
+
+    func submitResults() {
+
+        hasSubmitted = true
+
+        resetHunt()
+    }
+
+    // MARK: - Reset Hunt
+
     func resetHunt() {
 
         for index in items.indices {
 
             items[index].completed = false
+            items[index].imageName = nil
         }
 
         hasSubmitted = false
+
+        saveItems()
     }
 
-    // Marks the hunt as submitted.
-    // Used when the participant submits
-    // their scavenger hunt results.
-    func submitResults() {
+    // MARK: - Save JSON
 
-        hasSubmitted = true
+    func saveItems() {
+
+        do {
+
+            let data = try JSONEncoder().encode(items)
+
+            try data.write(to: saveURL)
+
+            print("Items saved successfully.")
+
+        } catch {
+
+            print("Failed to save items:", error)
+        }
+    }
+
+    // MARK: - Load JSON
+
+    private func loadItems() {
+
+        do {
+
+            let data = try Data(contentsOf: saveURL)
+
+            items = try JSONDecoder().decode(
+                [HuntItem].self,
+                from: data
+            )
+
+            print("Items loaded successfully.")
+
+        } catch {
+
+            print("No saved data found. Loading defaults.")
+
+            items = defaultItems
+        }
     }
 }
-

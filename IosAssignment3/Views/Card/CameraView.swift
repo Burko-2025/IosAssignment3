@@ -74,8 +74,17 @@ struct CameraView: View {
                 }
             }
 
-            // Title shown in the navigation bar.
-            .navigationTitle("Camera")
+            .toolbar {
+
+                ToolbarItem(
+                    placement: .principal
+                ) {
+
+                    Text("Camera")
+                        .font(.largeTitle)
+                        .fontWeight(.semibold)
+                }
+            }
 
             // Presents a completion screen when an item
             // has been successfully submitted.

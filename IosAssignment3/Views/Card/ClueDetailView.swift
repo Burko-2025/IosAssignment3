@@ -20,6 +20,9 @@ struct ClueDetailView: View {
     var body: some View {
 
         VStack(spacing: 20) {
+            Image(systemName: "magnifyingglass.circle.fill")
+                .font(.system(size: 50))
+                .foregroundStyle(.blue)
 
             // Displays the business name as the main heading.
             Text(item.businessName)
@@ -38,29 +41,11 @@ struct ClueDetailView: View {
 
             HStack {
 
-                // Label describing the status information.
                 Text("Status:")
 
-                // If the item has been found,
-                // display a green checkmark and "Found".
-                if item.completed {
-
-                    Label(
-                        "Found",
-                        systemImage: "checkmark.circle.fill"
-                    )
-                    .foregroundStyle(.green)
-
-                } else {
-
-                    // If the item has not been found,
-                    // display a red X and "Not Found".
-                    Label(
-                        "Not Found",
-                        systemImage: "xmark.circle"
-                    )
-                    .foregroundStyle(.red)
-                }
+                CompletionBadge(
+                    completed: item.completed
+                )
             }
 
             // Pushes all content toward the top of the screen.
@@ -85,7 +70,7 @@ struct ClueDetailView: View {
     ClueDetailView(
         item: HuntItem(
             businessName: "Main Street Books",
-            clue: "Where stories come alive."
+            clue: "Look for shelves filled with adventures, mysteries, and stories waiting to be discovered."
         )
     )
 }

@@ -31,6 +31,7 @@ struct HuntItem: Identifiable, Codable {
     // as proof that the item was found.
     // Nil means no photo has been saved yet.
     var imageName: String? = nil
+    
 
     // Creates a new scavenger hunt item.
     //
